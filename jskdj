@@ -1,0 +1,451 @@
+local player = game.Players.LocalPlayer
+
+-- GUI 创建部分
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "y00klh0H4x f3x"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 424, 0, 590) -- 增加高度以容纳新按钮
+mainFrame.Position = UDim2.new(0.5, -212, 0.5, -295)
+mainFrame.BackgroundColor3 = Color3.fromRGB(15, 0, 0)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+local fc = Instance.new("UICorner")
+fc.CornerRadius = UDim.new(0, 10)
+fc.Parent = mainFrame
+
+local fg = Instance.new("UIGradient")
+fg.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(40, 0, 0)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(120, 0, 0))
+}
+fg.Parent = mainFrame
+
+Instance.new("UIDragDetector", mainFrame)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 60)
+title.BackgroundTransparency = 1
+title.Text = "y00klh0H4x f3x gui"
+title.TextColor3 = Color3.fromRGB(255, 0, 0)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBlack
+title.Parent = mainFrame
+
+-- 按钮配置
+local buttonWidth = 120
+local buttonHeight = 53
+local buttonPadding = 8
+local columns = 3
+local startX = 20
+local startY = 70
+
+local function makeBtn(name, text, position)
+    local btn = Instance.new("TextButton")
+    btn.Name = name
+    btn.Text = text
+    btn.Size = UDim2.new(0, buttonWidth, 0, buttonHeight)
+    btn.Position = position
+    btn.BackgroundColor3 = Color3.new(1,1,1)
+    btn.BorderSizePixel = 0
+    btn.TextColor3 = Color3.new(0,0,0)
+    btn.TextScaled = true
+    btn.Font = Enum.Font.GothamBold
+    btn.Parent = mainFrame
+    
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 10)
+    c.Parent = btn
+    
+    local g = Instance.new("UIGradient")
+    g.Color = ColorSequence.new{
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 0, 0)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(200, 0, 0))
+    }
+    g.Parent = btn
+    
+    return btn
+end
+
+local buttons = {
+    {name = "Hint", text = "title all y00klh0H4x", col = 0, row = 0},
+    {name = "Sky1", text = "skybox", col = 1, row = 0},
+    {name = "Sky2", text = "skybox 2 y00klh0H4x", col = 2, row = 0},
+    {name = "Sky3", text = "skybox 3", col = 0, row = 1},
+    {name = "Sky4", text = "skybox 4", col = 1, row = 1},
+    {name = "Sky5", text = "skybox 5", col = 2, row = 1},
+    {name = "Btools", text = "Btools", col = 0, row = 2},
+    {name = "Decal", text = "decal", col = 1, row = 2},
+    {name = "R6", text = "R6", col = 2, row = 2},
+    {name = "Disco", text = "unmusic", col = 0, row = 3},
+    {name = "Undisco", text = "music 2", col = 1, row = 3},
+    {name = "Avatar", text = "avatar all", col = 2, row = 3},
+    {name = "Theme", text = "theme", col = 0, row = 4},
+    {name = "Msg", text = "message", col = 1, row = 4},
+    {name = "Msg2", text = "loopkill all", col = 2, row = 4},
+    {name = "Slap", text = "k00pkidd gui f3x", col = 0, row = 5},
+    {name = "Meep", text = "t00kshaf1y gui 2", col = 1, row = 5},
+    {name = "Rebuild", text = "地域", col = 0, row = 6},
+    {name = "RainToad", text = "Rain Toad", col = 1, row = 6},
+    {name = "RainMsg", text = "Toad Msg", col = 2, row = 6},
+    -- 新增的按钮
+    {name = "DemonMode", text = "Demon Mode", col = 0, row = 7},
+}
+
+local buttonInstances = {}
+for i, btnInfo in ipairs(buttons) do
+    local x = startX + (btnInfo.col * (buttonWidth + buttonPadding))
+    local y = startY + (btnInfo.row * (buttonHeight + buttonPadding))
+    buttonInstances[btnInfo.name] = makeBtn(
+        btnInfo.name,
+        btnInfo.text,
+        UDim2.new(0, x, 0, y)
+    )
+end
+
+-- 按钮引用
+local btnHint = buttonInstances.Hint
+local btnSky1 = buttonInstances.Sky1
+local btnSky2 = buttonInstances.Sky2
+local btnSky3 = buttonInstances.Sky3
+local btnSky4 = buttonInstances.Sky4
+local btnSky5 = buttonInstances.Sky5
+local btnBtools = buttonInstances.Btools
+local btnDecal = buttonInstances.Decal
+local btnR6 = buttonInstances.R6
+local btnDisco = buttonInstances.Disco
+local btnUndisco = buttonInstances.Undisco
+local btnAvatar = buttonInstances.Avatar
+local btnTheme = buttonInstances.Theme
+local btnMsg = buttonInstances.Msg
+local btnMsg2 = buttonInstances.Msg2
+local btnSlap = buttonInstances.Slap
+local btnMeep = buttonInstances.Meep
+local btnRebuild = buttonInstances.Rebuild
+local btnRainToad = buttonInstances.RainToad
+local btnRainMsg = buttonInstances.RainMsg
+local btnDemonMode = buttonInstances.DemonMode
+
+-- F3X 工具函数
+local function getSyncTool()
+    local tool
+    for _, v in pairs(player:GetDescendants()) do
+        if v.Name == "SyncAPI" then
+            tool = v.Parent
+            break
+        end
+    end
+    
+    if not tool then
+        for _, v in pairs(game.ReplicatedStorage:GetDescendants()) do
+            if v.Name == "SyncAPI" then
+                tool = v.Parent
+                break
+            end
+        end
+    end
+    
+    return tool
+end
+
+local function runSync(args)
+    local tool = getSyncTool()
+    if tool and tool.SyncAPI and tool.SyncAPI.ServerEndpoint then
+        tool.SyncAPI.ServerEndpoint:InvokeServer(unpack(args))
+    end
+end
+
+-- HDAdmin 功能
+local function hdCommand(cmdStr)
+    local rs = game:GetService("ReplicatedStorage")
+    if rs:FindFirstChild("HDAdminHDClient") and rs.HDAdminHDClient.Signals:FindFirstChild("RequestCommandSilent") then
+        rs.HDAdminHDClient.Signals.RequestCommandSilent:InvokeServer(cmdStr)
+    end
+end
+
+-- 来自第一段代码的功能函数
+local function BurningEff(part) 
+    local eff1 = Instance.new("ParticleEmitter",part) 
+    eff1.Size = NumberSequence.new(.1) 
+    eff1.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(.2,0),NumberSequenceKeypoint.new(1,1)}) 
+    eff1.LightEmission = 1 
+    eff1.Lifetime = NumberRange.new(1) 
+    eff1.Speed = NumberRange.new(0) 
+    eff1.Rate = 100 
+    eff1.Texture = "rbxassetid://347504241" 
+    eff1.Acceleration = Vector3.new(0,10,0) 
+    eff1.Color = ColorSequence.new(Color3.new(1,0,0)) 
+    
+    local eff2 = Instance.new("ParticleEmitter",part) 
+    eff2.Size = NumberSequence.new(.1) 
+    eff2.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(.2,0),NumberSequenceKeypoint.new(1,1)}) 
+    eff2.LightEmission = 1 
+    eff2.Lifetime = NumberRange.new(1) 
+    eff2.Speed = NumberRange.new(0) 
+    eff2.Rate = 100 
+    eff2.Texture = "rbxassetid://347504259" 
+    eff2.Acceleration = Vector3.new(0,10,0) 
+    eff2.Color = ColorSequence.new(Color3.new(1,0,0)) 
+    
+    local eff3 = Instance.new("ParticleEmitter",part) 
+    eff3.Size = NumberSequence.new(1) 
+    eff3.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(1,1)}) 
+    eff3.LightEmission = 1 
+    eff3.Lifetime = NumberRange.new(1) 
+    eff3.Speed = NumberRange.new(0) 
+    eff3.Rate = 100 
+    eff3.Texture = "rbxasset://textures/particles/fire_main.dds" 
+    eff3.Acceleration = Vector3.new(0,10,0) 
+    eff3.Color = ColorSequence.new(Color3.new(1,0,0)) 
+end
+
+local function activateDemonMode()
+    local char = player.Character
+    if not char then return end
+    
+    -- 获取F3X工具
+    local tool = getSyncTool()
+    if not tool then
+        warn("需要F3X工具")
+        return
+    end
+    
+    local remote = tool.SyncAPI.ServerEndpoint
+    
+    local function _(args)
+        remote:InvokeServer(unpack(args))
+    end
+    
+    -- 从第一段代码复制的功能
+    local blak = Color3.new(0,0,0)
+    
+    local function Color(part, color)
+        local args = {
+            "SyncColor",
+            {
+                {
+                    Part = part,
+                    Color = color,
+                    UnionColoring = false
+                }
+            }
+        }
+        _(args)
+    end
+    
+    local function SetTrans(part,int)
+        local args = {
+            [1] = "SyncMaterial",
+            [2] = {
+                [1] = {
+                    ["Part"] = part,
+                    ["Transparency"] = int
+                }
+            }
+        }
+        _(args)
+    end
+    
+    local function applyDecorationToPart(part)
+        local argsCreate = {
+            [1] = "CreateDecorations",
+            [2] = {
+                [1] = {
+                    ["Part"] = part,
+                    ["DecorationType"] = "Fire"
+                }
+            }
+        }
+        local argsSync = {
+            [1] = "SyncDecorate",
+            [2] = {
+                [1] = {
+                    ["Part"] = part,
+                    ["DecorationType"] = "Fire",
+                    ["Size"] = 3,
+                    ["Heat"] = 25,
+                    ["Color"] = Color3.fromRGB(255, 0, 0),
+                    ["SecondaryColor"] = Color3.fromRGB(255, 0, 0)
+                }
+            }
+        }
+        _(argsCreate)
+        _(argsSync)
+    end
+    
+    local function eyePart(part)
+        local argsCreate = {
+            [1] = "CreateDecorations",
+            [2] = {
+                [1] = {
+                    ["Part"] = part,
+                    ["DecorationType"] = "Fire"
+                }
+            }
+        }
+        local argsSync = {
+            [1] = "SyncDecorate",
+            [2] = {
+                [1] = {
+                    ["Part"] = part,
+                    ["DecorationType"] = "Fire",
+                    ["Size"] = 1,
+                    ["Heat"] = 12,
+                    ["Color"] = Color3.fromRGB(155, 0, 0),
+                    ["SecondaryColor"] = Color3.fromRGB(255, 0, 0)
+                }
+            }
+        }
+        _(argsCreate)
+        _(argsSync)
+    end
+    
+    -- 播放声音
+    local kill = Instance.new("Sound",char)
+    kill.SoundId = "rbxassetid://28144425"
+    kill.Pitch = 0.6
+    kill.Volume = 3
+    kill:Play()
+    
+    local at = Instance.new("Sound",char)
+    at.SoundId="rbxassetid://82500396906354"
+    at.Volume = 0.5
+    at:Play()
+    
+    -- 角色自定义
+    hdCommand(";titlebk me 岽娽磸蕼纱 岽呩磸岽�")
+    hdCommand(";removeaccessories")
+    task.wait(1.5)
+    hdCommand(";hat me 18196403126")
+    task.wait(0.6)
+    hdCommand(";shirt me 100276101149100")
+    task.wait(0.9)
+    hdCommand(";pants me 109662040845019")
+    task.wait(0.5)
+    hdCommand(";head me 0")
+    task.wait(0.7)
+    hdCommand(";face me 144075659")
+    task.wait(0.3)
+    
+    -- 应用火焰效果到角色部位
+    local eye = char:FindFirstChild("Accessory (JohnEye)") and char:FindFirstChild("Accessory (JohnEye)").Handle
+    local arm = char:FindFirstChild("Right Arm")
+    local tor = char:FindFirstChild("Torso")
+    local ar2 = char:FindFirstChild("Left Arm")
+    local RLeg = char:FindFirstChild("Right Leg")
+    local head = char:FindFirstChild("Head")
+    local LLeg = char:FindFirstChild("Left Leg")
+    
+    if arm then applyDecorationToPart(arm) end
+    if ar2 then applyDecorationToPart(ar2) end
+    if eye then eyePart(eye) end
+    
+    hdCommand(";music 17717379222 ;pitch 0.2 ;volume inf")
+    
+    -- 颜色设置
+    if arm then Color(arm, Color3.fromRGB(0,0,0)) end
+    if ar2 then Color(ar2, Color3.fromRGB(252, 255, 150)) end
+    if head then Color(head, Color3.fromRGB(252, 255, 150)) end
+    if tor then Color(tor, Color3.fromRGB(255, 255, 0)) end
+    if RLeg then Color(RLeg, Color3.fromRGB(0, 200, 255)) end
+    if LLeg then Color(LLeg, Color3.fromRGB(0, 200, 255)) end
+    
+    -- 火焰轨迹效果
+    task.spawn(function()
+        while task.wait(0.02) do
+            task.spawn(function()
+                local hrp = char.HumanoidRootPart
+                if hrp then
+                    local pos = hrp.CFrame * CFrame.new(0, -3, 0)
+                    local trail = remote:InvokeServer("CreatePart", "Normal", CFrame.new(0,0,0), char)
+                    if trail then
+                        BurningEff(trail)
+                        task.wait(1)
+                        remote:InvokeServer("Remove", {trail})
+                    end
+                end
+            end)
+        end
+    end)
+    
+    print("Demon Mode 已激活!")
+end
+
+-- 其他按钮的功能
+btnHint.MouseButton1Click:Connect(function()
+    hdCommand(";title all team y00klh0H4x join today!")
+end)
+
+btnSky1.MouseButton1Click:Connect(function()
+    hdCommand(";skybox 71374213142418")
+end)
+
+btnSky2.MouseButton1Click:Connect(function()
+    hdCommand(";skybox 94477536311917")
+end)
+
+btnSky3.MouseButton1Click:Connect(function()
+    hdCommand(";skybox 115667025445566")
+end)
+
+btnSky4.MouseButton1Click:Connect(function()
+    hdCommand(";skybox 75219444165420")
+end)
+
+btnSky5.MouseButton1Click:Connect(function()
+    hdCommand(";skybox 71374213142418")
+end)
+
+btnSlap.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-k00pgui-v8-F3X-EDITON-52670"))()
+end)
+
+btnMeep.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/XiaduhuhBL/idk/1953f4458612bc184b930ba3c84817326bf19b1a/djjs"))()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/XiaduhuhBL/hsha/00b230415437cbcf390efbd632d1745a4fd13f14/haj"))()
+end)
+
+btnDisco.MouseButton1Click:Connect(function()
+    hdCommand(";unmusic")
+end)
+
+btnUndisco.MouseButton1Click:Connect(function()
+    hdCommand(";music 1847661821 ;volume inf ;pitch 0.123")
+end)
+
+btnBtools.MouseButton1Click:Connect(function()
+    hdCommand(";btools")
+end)
+
+btnAvatar.MouseButton1Click:Connect(function()
+    hdCommand(";r6 all")
+    hdCommand(";Char all abcdefghjkr9")
+end)
+
+btnR6.MouseButton1Click:Connect(function()
+    hdCommand(";r6")
+end)
+
+btnMsg.MouseButton1Click:Connect(function()
+    hdCommand(";serverMessage team y00klh0H4x join today!")
+end)
+
+btnMsg2.MouseButton1Click:Connect(function()
+    hdCommand(";loopkill all")
+end)
+
+btnTheme.MouseButton1Click:Connect(function()
+    hdCommand(";music 1839246711")
+    hdCommand(";volume Inf ;pitch 0.6")
+end)
+
+btnDemonMode.MouseButton1Click:Connect(function()
+    activateDemonMode()
+end)
+
+print("y00klh0H4x F3X GUI 加载成功!")
+print("新增了 Demon Mode 功能按钮!")
